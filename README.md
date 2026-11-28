@@ -1,8 +1,8 @@
 # 🏋️ FitTrack - Personal Health & Fitness Tracker
 
-A modern, full-stack health and fitness tracking web application built with Laravel 11 and Bootstrap 5. FitTrack helps users log their daily food intake, track exercises, and get smart suggestions to reach their fitness goals.
+A modern, full-stack health and fitness tracking web application built with Laravel 12 and Bootstrap 5. FitTrack helps users log their daily food intake, track exercises, and get smart suggestions to reach their fitness goals.
 
-![Laravel](https://img.shields.io/badge/Laravel-11-red?style=flat-square&logo=laravel)
+![Laravel](https://img.shields.io/badge/Laravel-12-red?style=flat-square&logo=laravel)
 ![PHP](https://img.shields.io/badge/PHP-8.2-blue?style=flat-square&logo=php)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-purple?style=flat-square&logo=bootstrap)
 ![MySQL](https://img.shields.io/badge/MySQL-Database-orange?style=flat-square&logo=mysql)
@@ -31,14 +31,47 @@ A modern, full-stack health and fitness tracking web application built with Lara
 
 ## 🛠️ Tech Stack
 
-- **Backend:** Laravel 11 (PHP 8.2)
+- **Backend:** Laravel 12 (PHP 8.2)
 - **Database:** MySQL
 - **Frontend:** Bootstrap 5, Chart.js, Vanilla JavaScript
 - **Authentication:** Laravel Breeze
 
 ## ⚙️ Installation & Setup
 
+Requirements: PHP 8.2+, Composer, Node.js + npm. The default database in `.env.example` is SQLite; for MySQL, set `DB_CONNECTION=mysql` in `.env` and fill in the `DB_*` values.
+
 1. Clone the repository:
    ```bash
    git clone https://github.com/ahmadlashari55/fittrack.git
    cd fittrack
+   ```
+
+2. Install dependencies and set up the app in one command (runs `composer install`, copies `.env.example` to `.env`, generates the app key, runs migrations, then `npm install && npm run build`):
+   ```bash
+   composer run setup
+   ```
+
+   Or run the steps manually:
+   ```bash
+   composer install
+   cp .env.example .env
+   php artisan key:generate
+   php artisan migrate
+   npm install
+   npm run build
+   ```
+
+3. Seed demo data (a demo user, the Pakistani food list and exercises):
+   ```bash
+   php artisan db:seed
+   ```
+
+   Demo account (password: `password`):
+   - Test User — `test@gmail.com` (22, male, 175 cm, 70 kg, target 65 kg, 2,000 kcal/day goal)
+
+4. Start the app:
+   ```bash
+   composer run dev
+   ```
+
+   Then open http://localhost:8000 in your browser.
